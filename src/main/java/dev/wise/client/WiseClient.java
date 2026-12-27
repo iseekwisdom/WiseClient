@@ -61,10 +61,10 @@ public class WiseClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             try {
                 while (openKey.consumeClick()) {
-                    if (mc.screen == null) mc.setScreen(new WiseScreen());
+                    if (mc.gui.screen() == null) mc.gui.setScreen(new WiseScreen());
                 }
                 if (mc.player == null || mc.level == null || mc.gameMode == null) return;
-                if (mc.screen != null) return;
+                if (mc.gui.screen() != null) return;
                 while (trigKey.consumeClick()) {
                     Cfg.I.trigEnabled = !Cfg.I.trigEnabled;
                     notice(mc, "Triggerbot", Cfg.I.trigEnabled);
@@ -87,7 +87,7 @@ public class WiseClient implements ClientModInitializer {
     static void notice(Minecraft mc, String name, boolean on) {
         Cfg.save();
         if (Cfg.I.notify && mc.player != null) {
-            mc.player.displayClientMessage(Component.literal("WiseClient: " + name + (on ? " ON" : " OFF")), true);
+            mc.player.sendOverlayMessage(Component.literal("WiseClient: " + name + (on ? " ON" : " OFF")));
         }
     }
 
